@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>PasswordGen</h1>
+            <p>強固なパスワードを一括自動生成します</p>
+        </header>
+
+        <main>
+            <section class="settings-panel glass">
+                <div class="setting-group">
+                    <label for="pwd-length">パスワード長</label>
+                    <div class="number-input-wrapper">
+                        <button class="num-btn btn-minus" id="btn-len-minus" aria-label="減らす">−</button>
+                        <input type="number" id="pwd-length" min="8" max="128" value="16">
+                        <button class="num-btn btn-plus" id="btn-len-plus" aria-label="増やす">+</button>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label for="pwd-count">生成数 (一括)</label>
+                    <div class="number-input-wrapper">
+                        <button class="num-btn btn-minus" id="btn-count-minus" aria-label="減らす">−</button>
+                        <input type="number" id="pwd-count" min="1" max="100" value="10">
+                        <button class="num-btn btn-plus" id="btn-count-plus" aria-label="増やす">+</button>
+                    </div>
+                </div>
+
+                <div class="options-grid">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="inc-upper" checked>
+                        <span class="checkmark"></span>
+                        大文字 (A-Z)
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="inc-lower" checked>
+                        <span class="checkmark"></span>
+                        小文字 (a-z)
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="inc-numbers" checked>
+                        <span class="checkmark"></span>
+                        数字 (0-9)
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="inc-symbols" checked>
+                        <span class="checkmark"></span>
+                        記号 (!@#$)
+                    </label>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-generate" class="primary-btn">一括生成する</button>
+                    <button id="btn-copy-all" class="secondary-btn" disabled>すべてコピー</button>
+                </div>
+            </section>
+
+            <section class="results-panel glass">
+                <div class="results-header">
+                    <h2>生成結果</h2>
+                    <span id="result-count" class="badge">0</span>
+                </div>
+                <div id="results-container" class="results-container">
+                    <div class="empty-state">条件を設定して「一括生成する」を押してください</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">コピーしました</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
